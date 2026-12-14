@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PizzaClient/PizzaClient.csproj" />
+  <Project Path="PizzaEF/PizzaEF.csproj" />
+  <Project Path="PizzaEntiteiten/PizzaEntiteitenClassLibrary.csproj" />
+  <Project Path="PizzaOefenenMetLINQ/PizzaOefenenMetLINQ.csproj" />
+</Solution>

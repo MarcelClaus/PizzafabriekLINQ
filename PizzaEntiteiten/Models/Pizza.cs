@@ -12,6 +12,7 @@
         public bool Vegetarisch { get; set; }
         public bool Pikant { get; set; }
         public int BodemId { get; set; }
+        public Bodem Bodem { get; set; }
 
 
     }

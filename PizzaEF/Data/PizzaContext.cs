@@ -8,6 +8,9 @@ namespace PizzaEF.Data
     {
         public DbSet<Pizza> Pizzas => Set<Pizza>();
         public DbSet<Bodem> Bodems => Set<Bodem>();
+        public DbSet<Klant> Klanten => Set<Klant>();
+        public DbSet<Bestelling> Bestellingen => Set<Bestelling>();
+        public DbSet<Bestelregel> Bestelregels => Set<Bestelregel>();
 
         protected override void OnConfiguring(DbContextOptionsBuilder options) =>
             options.UseSqlServer("Server=localhost;Database=Pizzafabriek;Trusted_Connection=True;TrustServerCertificate=True")
@@ -18,8 +21,9 @@ namespace PizzaEF.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Bestelregel gebruiken we in deze context niet
-            modelBuilder.Ignore<Bestelregel>();
+            // Een bestelregel heeft geen eigen Id: de sleutel bestaat uit twee kolommen
+            modelBuilder.Entity<Bestelregel>()
+                .HasKey(r => new { r.BestellingId, r.PizzaId });
 
             // De namen in de class wijken af van de kolommen in de database
             modelBuilder.Entity<Pizza>(pizza =>

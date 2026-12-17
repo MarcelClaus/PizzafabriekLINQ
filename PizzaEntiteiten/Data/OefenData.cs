@@ -24,5 +24,29 @@ namespace PizzaEntiteitenClassLibrary.Data
         new(4, 1, 1), new(4, 3, 2), new(5, 9, 2), new(5, 2, 1),
     };
 
+        public static List<Klant> Klanten() => new()
+    {
+        new() { KlantId = 1,  Voornaam = "Jan",    Achternaam = "Jansen" },
+        new() { KlantId = 2,  Voornaam = "Marie",  Achternaam = "Pietersen" },
+        new() { KlantId = 3,  Voornaam = "Peter",  Achternaam = "de Vries" },
+        new() { KlantId = 4,  Voornaam = "Lisa",   Achternaam = "Bakker" },
+        new() { KlantId = 5,  Voornaam = "Ahmed",  Achternaam = "Hassan" },
+        new() { KlantId = 6,  Voornaam = "Sophie", Achternaam = "Vermeulen" },
+        new() { KlantId = 7,  Voornaam = "Tom",    Achternaam = "Willems" },
+        new() { KlantId = 8,  Voornaam = "Emma",   Achternaam = "de Jong" },
+        new() { KlantId = 9,  Voornaam = "Lucas",  Achternaam = "van Dijk" },
+        new() { KlantId = 10, Voornaam = "Sara",   Achternaam = "Mulder" },
+    };
+
+        // De bestellingen 1 t/m 5, passend bij de regels hierboven
+        public static List<Bestelling> Bestellingen() => new()
+    {
+        new() { BestellingId = 1, KlantId = 1, Status = "Afgeleverd" },
+        new() { BestellingId = 2, KlantId = 2, Status = "Afgeleverd" },
+        new() { BestellingId = 3, KlantId = 3, Status = "Afgeleverd" },
+        new() { BestellingId = 4, KlantId = 1, Status = "Afgeleverd" },
+        new() { BestellingId = 5, KlantId = 4, Status = "Afgeleverd" },
+    };
+
     }
 }
